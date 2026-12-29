@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+
+  <head>
+
+    <link rel="icon" href="../shared/logo.png">
+    <title>Multimedia | Iglesia un Encuentro con Dios</title>
+
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+    <style>
+          :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+          padding-bottom:env(safe-area-inset-bottom,0px)}
+          html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
+          img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+    </style>
+
+  </head>
+
+  <body>
+
+<link rel="stylesheet" href="../shared/Home.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap">
+
+<style>
+  /* Ministries page: reuses Home.css tokens (--surface/--line/--muted/--accent/--font-*), .slot, and .btn for filters */
+  .ministries { padding-block: clamp(3rem, 7vw, 5rem); }
+  .ministries-layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .ministries-layout h2 { font-size: 1rem; margin-bottom: 0.75rem; }
+  .filters { display: flex; flex-direction: column; gap: 0.5rem; }
+  .filters .btn { width: 100%; justify-content: flex-start; }
+
+  .ministry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.5rem; }
+  .ministry-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .ministry-card[hidden] { display: none; }
+  .ministry-card .photo-placeholder { aspect-ratio: 4 / 3; }
+  .card-copy { padding: 1rem 1.1rem 1.25rem; }
+  .card-copy h3 { font-family: var(--font-display); font-size: 1.0625rem; margin-bottom: 0.35rem; }
+  .card-copy p { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
+  .card-copy .detail { margin-top: 0.5rem; }
+
+  @media (max-width: 760px) {
+    .ministries-layout { grid-template-columns: 1fr; }
+    .filters { flex-direction: row; flex-wrap: wrap; }
+    .filters .btn { width: auto; }
+  }
+
+  /* Archivo de transmisiones: wireframe */
+  .livestream_archives { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .archive-head h2 { font-size: 1.75rem; font-weight: 400; margin: 0 0 1rem; }
+  .archive-head p { max-width: 42rem; margin: 0 0 2.5rem; font-size: 1.0625rem; line-height: 1.35; }
+  .search_multimedia { margin-bottom: 2.5rem; }
+  .search_multimedia input { width: 100%; max-width: 24rem; padding: .6rem .8rem; border: 1px solid #000; background: #fff; color: #000; font: inherit; }
+  .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6rem 4rem; align-items: start; padding-inline: 1.5rem; }
+  .video-thumb { aspect-ratio: 400 / 232; background: #d9d9d9; }
+  .video-meta { padding: 1.1rem .25rem 0; }
+  .video-meta p { margin: 0 0 .5rem; font-size: 1.125rem; line-height: 1.3; }
+  .video-meta p:last-child { margin-bottom: 0; }
+  .video-link { display: block; color: inherit; text-decoration: none; }
+  .video-empty { grid-column: 1 / -1; }
+  .archive-more { display: flex; justify-content: center; margin-top: 4rem; }
+  .load-more { min-width: 23rem; padding: 1.5rem 2rem; border: 1px solid #000; background: #fff; color: #000; font: inherit; font-size: 1.5rem; cursor: pointer; }
+  .load-more[hidden], .archive-more:has(.load-more[hidden]) { display: none; }
+  .load-more:hover { background: #f2f2f2; }
+  @media (max-width: 900px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; padding-inline: 0; } }
+  @media (max-width: 560px) { .video-grid { grid-template-columns: 1fr; } .load-more { min-width: 0; width: 100%; font-size: 1.25rem; } }
+</style>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="../home/Home.html" aria-label="Iglesia Un Encuentro Con Dios, inicio">
+      <img class="logo-img" src="../shared/logo.png" alt="" width="56" height="56">
+      <span class="brand-name">Iglesia Un Encuentro<br>Con Dios</span>
+    </a>
+
+    <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul class="nav-list">
+        <li>
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="sub-about" id="about-btn">
+            <span>Sobre nosotros</span>
+            <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
+          </button>
+          <ul class="submenu" id="sub-about" hidden>
+            <li><a href="#">Nuestra historia</a></li>
+            <li><a href="../lideres/Lideres.html">Liderazgo</a></li>
+            <li><a href="../ministerios/iglesia_ministerios.html">Ministerios</a></li>
+            <li><a href="#">Lo que creemos</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="#">Educación</a></li>
+        <li><a class="nav-link" href="#">Buzón de Oración</a></li>
+        <li><a class="nav-link" href="../calendario/calendario.html">Calendario</a></li>
+        <li><a class="nav-link" href="#">MultiMedia</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <button>Ver transmision en vivo</button>
+    </div>
+  </section>
+
+  <section class="livestream_archives">
+    <div class="wrap">
+
+      <header class="archive-head">
+        <h2>Archivo de Transmisiones</h2>
+        <p>Explora nuestra biblioteca de servicios pasados, enseñanzas y mensajes especiales para mantenerte conectado durante la semana.</p>
+      </header>
+
+      <section class="search_multimedia">
+        <input type="text" placeholder="Buscar..." aria-label="Buscar transmisiones">
+      </section>
+
+      <section class="video-grid" aria-label="Archivo de transmisiones">
+      </section>
+
+      <div class="archive-more"><button class="load-more" type="button">Cargar más transmisiones</button></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-left">
+      <img class="logo-img" src="../shared/logo.png" alt="" width="72" height="72">
+      <address>3595 Broadway,<br>New York, NY 10031</address>
+    </div>
+
+    <div class="footer-center">
+      <div class="social">
+        <a href="https://www.facebook.com/iglesiaunencuentrocondios147" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.8c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8h3.1z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@iglesiaunencuentrocondios/streams" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>
+        </a>
+      </div>
+
+      <p class="copy">© 2026 Iglesia un Encuentro con Dios. Todos los derechos reservados.</p>
+    </div>
+
+    <div class="footer-right">
+      <a href="mailto:iglesiaunencuentrocondios147@gmail.com" target="_blank" rel="noopener noreferrer">¡Escríbenos!</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var toggle = document.getElementById('menu-toggle');
+    var nav = document.getElementById('site-nav');
+    var aboutBtn = document.getElementById('about-btn');
+    var sub = document.getElementById('sub-about');
+
+    function setSub(open) {
+      aboutBtn.setAttribute('aria-expanded', String(open));
+      sub.hidden = !open;
+    }
+
+    toggle.addEventListener('click', function () {
+      var open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    aboutBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setSub(sub.hidden);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!sub.hidden && !sub.contains(e.target)) setSub(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setSub(false);
+    });
+  })();
+
+  document.querySelectorAll('[data-filter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-filter]').forEach(function (x) { x.classList.remove('btn-primary'); });
+      b.classList.add('btn-primary');
+      var f = b.dataset.filter;
+      document.querySelectorAll('.ministry-card').forEach(function (c) { c.hidden = f !== 'all' && c.dataset.category !== f; });
+    });
+  });
+</script>
+
+<script src="videos.js"></script>
+
+</body>
+
+</html>
