@@ -45,7 +45,7 @@ window.EVENTOS = [
     titulo_en: '"Rooted in Jesus" - Thursday Service',
     descripcion: 'Descripción breve del encuentro.',
     descripcion_en: 'Short description of the gathering.',
-    imagen: 'logo.png'
+    imagen: '../shared/logo.png'
   },
   {
     fecha: '2026-10-17', hora: '19:00',
@@ -63,7 +63,7 @@ window.EVENTOS = [
     lugar: '3595 Broadway, New York',
     descripcion: 'Descripción breve del encuentro.',
     descripcion_en: 'Short description of the gathering.',
-    imagen: 'logo.png'
+    imagen: '../shared/logo.png'
   },
   {
     fecha: '2026-10-18', hora: '19:30',
@@ -84,13 +84,13 @@ window.EVENTOS = [
     titulo: 'Royal Rangers Weekly Bible Study',
     descripcion: 'Descripción breve del encuentro.',
     descripcion_en: 'Short description of the gathering.',
-    imagen: 'logo.png'
+    imagen: '../shared/logo.png'
   },
   {
     fecha: '2026-10-20', hora: '19:30', repetir: 'semanal',
     titulo: 'Missioneritas',
     descripcion: 'Descripción breve del encuentro.',
     descripcion_en: 'Short description of the gathering.',
-    imagen: 'logo.png'
+    imagen: '../shared/logo.png'
   }
 ];
