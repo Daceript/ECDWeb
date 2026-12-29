@@ -3,7 +3,7 @@
 
   <head>
 
-    <link rel="icon" href="../shared/logo.png">
+    <link rel="icon" href="../../shared/logo.png">
     <title>Nuestros Ministerios | Iglesia un Encuentro con Dios</title>
 
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -19,7 +19,9 @@
 
   <body>
 
-<link rel="stylesheet" href="../shared/Home.css">
+<link rel="stylesheet" href="../../shared/Home.css">
+<link rel="stylesheet" href="../../shared/nav.css">
+<script src="../../shared/nav.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap">
@@ -51,37 +53,7 @@
   }
 </style>
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="../home/Home.html" aria-label="Iglesia Un Encuentro Con Dios, inicio">
-      <img class="logo-img" src="../shared/logo.png" alt="" width="56" height="56">
-      <span class="brand-name">Iglesia Un Encuentro<br>Con Dios</span>
-    </a>
-
-    <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
-
-    <nav class="site-nav" id="site-nav" aria-label="Principal">
-      <ul class="nav-list">
-        <li>
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="sub-about" id="about-btn">
-            <span>Sobre nosotros</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
-          </button>
-          <ul class="submenu" id="sub-about" hidden>
-            <li><a href="#">Nuestra historia</a></li>
-            <li><a href="../lideres/Lideres.html">Liderazgo</a></li>
-            <li><a href="../ministerios/iglesia_ministerios.html">Ministerios</a></li>
-            <li><a href="#">Lo que creemos</a></li>
-          </ul>
-        </li>
-        <li><a class="nav-link" href="#">Educación</a></li>
-        <li><a class="nav-link" href="#">Buzón de Oración</a></li>
-        <li><a class="nav-link" href="../calendario/calendario.html">Calendario</a></li>
-        <li><a class="nav-link" href="#">MultiMedia</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <main>
   <section class="hero">
@@ -128,7 +100,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-left">
-      <img class="logo-img" src="../shared/logo.png" alt="" width="72" height="72">
+      <img class="logo-img" src="../../shared/logo.png" alt="" width="72" height="72">
       <address>3595 Broadway,<br>New York, NY 10031</address>
     </div>
 
@@ -152,36 +124,6 @@
 </footer>
 
 <script>
-  (function () {
-    var toggle = document.getElementById('menu-toggle');
-    var nav = document.getElementById('site-nav');
-    var aboutBtn = document.getElementById('about-btn');
-    var sub = document.getElementById('sub-about');
-
-    function setSub(open) {
-      aboutBtn.setAttribute('aria-expanded', String(open));
-      sub.hidden = !open;
-    }
-
-    toggle.addEventListener('click', function () {
-      var open = !nav.classList.contains('open');
-      nav.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-
-    aboutBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setSub(sub.hidden);
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!sub.hidden && !sub.contains(e.target)) setSub(false);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setSub(false);
-    });
-  })();
 
   document.querySelectorAll('[data-filter]').forEach(function (b) {
     b.addEventListener('click', function () {
