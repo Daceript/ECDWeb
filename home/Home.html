@@ -20,6 +20,8 @@
   <body>
 
 <link rel="stylesheet" href="../shared/Home.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<script src="../shared/nav.js" defer></script>
 <script src="../shared/eventos-lib.js" defer></script>
 <script src="../shared/eventos.js" defer></script>
 <script src="Home.js" defer></script>
@@ -43,38 +45,7 @@
   })();
 </script>
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="#inicio" aria-label="Iglesia Un Encuentro Con Dios, inicio" data-i18n-aria="brand_aria">
-      <img class="logo-img" src="../shared/logo.png" alt="" width="56" height="56">
-      <span class="brand-name">Iglesia Un Encuentro<br>Con Dios</span>
-    </a>
-
-    <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menu">Menú</button>
-
-    <nav class="site-nav" id="site-nav" aria-label="Principal">
-      <ul class="nav-list">
-        <li>
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="sub-about" id="about-btn">
-            <span data-i18n="about">Sobre nosotros</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
-          </button>
-          <ul class="submenu" id="sub-about" hidden>
-            <li><a href="#" data-i18n="about1">Nuestra historia</a></li>
-            <li><a href="../lideres/Lideres.html" data-i18n="about2">Liderazgo</a></li>
-            <li><a href="../ministerios/iglesia_ministerios.html" data-i18n="about4">Ministerios</a></li>
-            <li><a href="#" data-i18n="about3">Lo que creemos</a></li>
-          </ul>
-        </li>
-        <li><a class="nav-link" href="#" data-i18n="education">Educación</a></li>
-        <li><a class="nav-link" href="#" data-i18n="prayer">Buzón de Oración</a></li>
-        <li><a class="nav-link" href="#calendario" data-i18n="calendar">Calendario</a></li>
-        <li><a class="nav-link" href="#">MultiMedia</a></li>
-        <!-- <li><a class="nav-link donate" href="#">Donate</a></li> -->
-      </ul>
-    </nav>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <main id="inicio">
   <!-- HERO: set --hero-image in the style block to add a photo -->
@@ -167,39 +138,6 @@
     </div>
   </div>
 </footer>
-
-<script>
-  (function () {
-    var toggle = document.getElementById('menu-toggle');
-    var nav = document.getElementById('site-nav');
-    var aboutBtn = document.getElementById('about-btn');
-    var sub = document.getElementById('sub-about');
-
-    function setSub(open) {
-      aboutBtn.setAttribute('aria-expanded', String(open));
-      sub.hidden = !open;
-    }
-
-    toggle.addEventListener('click', function () {
-      var open = !nav.classList.contains('open');
-      nav.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-
-    aboutBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      setSub(sub.hidden);
-    });
-
-    document.addEventListener('click', function (e) {
-      if (!sub.hidden && !sub.contains(e.target)) setSub(false);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setSub(false);
-    });
-  })();
-</script>
 
 </body>
 

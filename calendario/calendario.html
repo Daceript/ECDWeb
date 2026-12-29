@@ -20,43 +20,15 @@
   <body>
 
 <link rel="stylesheet" href="../shared/Home.css">
+<link rel="stylesheet" href="../shared/nav.css">
+<script src="../shared/nav.js" defer></script>
 <link rel="stylesheet" href="calendario.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap">
 
 
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="../home/Home.html" aria-label="Iglesia Un Encuentro Con Dios, inicio" data-i18n-aria="brand_aria">
-      <img class="logo-img" src="../shared/logo.png" alt="" width="56" height="56">
-      <span class="brand-name">Iglesia Un Encuentro<br>Con Dios</span>
-    </a>
-
-    <button class="btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n="menu">Menú</button>
-
-    <nav class="site-nav" id="site-nav" aria-label="Principal">
-      <ul class="nav-list">
-        <li>
-          <button class="nav-link" type="button" aria-expanded="false" aria-controls="sub-about" id="about-btn">
-            <span data-i18n="about">Sobre nosotros</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
-          </button>
-          <ul class="submenu" id="sub-about" hidden>
-            <li><a href="#" data-i18n="about1">Nuestra historia</a></li>
-            <li><a href="#" data-i18n="about2">Liderazgo</a></li>
-            <li><a href="#" data-i18n="about3">Lo que creemos</a></li>
-          </ul>
-        </li>
-        <li><a class="nav-link" href="#" data-i18n="education">Educación</a></li>
-        <li><a class="nav-link" href="#" data-i18n="prayer">Buzón de Oración</a></li>
-        <li><a class="nav-link" href="../calendario/calendario.html" aria-current="page" data-i18n="calendar">Calendario</a></li>
-        <li><a class="nav-link" href="#">MultiMedia</a></li>
-        <!-- <li><a class="nav-link donate" href="#">Donate</a></li> -->
-      </ul>
-    </nav>
-  </div>
-</header>
+<div id="site-header"></div>
 
 <main id="inicio">
 

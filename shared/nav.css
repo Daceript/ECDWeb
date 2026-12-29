@@ -1,0 +1,41 @@
+/* Shared site header + navigation. Uses the tokens from Home.css (--ink, --line, --bg, ...). */
+  /* Header */
+  .site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: relative; z-index: 10; }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.875rem; }
+  .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; min-width: 0; }
+  .logo-box { width: 56px; height: 56px; flex: none; border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; line-height: 1.2; }
+
+  .menu-toggle { display: none; }
+  .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.5rem; }
+  .nav-list > li { position: relative; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font: 600 0.9375rem/1 var(--font-body); color: var(--ink); text-decoration: none; background: transparent;
+    padding: 0.7rem 0.9rem; border: 1.5px solid var(--line); border-radius: 4px; cursor: pointer;
+    transition: border-color .15s, background-color .15s;
+  }
+  .nav-link:hover, .nav-link[aria-expanded="true"] { border-color: var(--ink); }
+  .nav-link.donate { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .nav-link.donate:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .chev { width: 0.7rem; height: 0.7rem; transition: transform .15s; }
+  .nav-link[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .submenu { list-style: none; margin: 0; padding: 0.4rem; position: absolute; top: calc(100% + 0.4rem); left: 0; min-width: 14rem; background: var(--bg); border: 1.5px solid var(--ink); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+  .submenu[hidden] { display: none; }
+  .submenu a { display: block; padding: 0.6rem 0.75rem; text-decoration: none; border-radius: 3px; }
+  .submenu a:hover { background: var(--surface); }
+
+  @media (max-width: 960px) {
+    .menu-toggle { display: inline-flex; }
+    .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); padding: 1rem var(--gutter) 1.25rem; }
+    .site-nav.open { display: block; }
+    .nav-list { flex-direction: column; align-items: stretch; }
+    .nav-link { width: 100%; justify-content: space-between; }
+    .submenu { position: static; box-shadow: none; margin-top: 0.4rem; border-width: 1px; border-color: var(--line); }
+  }
+
+  @media (max-width: 480px) {
+    .brand { gap: 0.5rem; }
+    .brand-name { font-size: 0.9375rem; }
+    .header-row { gap: 0.5rem; }
+  }

@@ -1,42 +1,9 @@
 /* ==========================================================================
-   Calendario page. Three parts: menu, language switch, list of events.
+   Calendario page. Two parts: language switch, list of events. The menu lives in shared/nav.js.
    You normally never edit this file. To change events, edit eventos.js.
    ========================================================================== */
 
-/* ---------- 1. Menu (same behavior as the home page) ---------- */
-(function () {
-  var toggle = document.getElementById('menu-toggle');
-  var nav = document.getElementById('site-nav');
-  var aboutBtn = document.getElementById('about-btn');
-  var sub = document.getElementById('sub-about');
-
-  function setSub(open) {
-    aboutBtn.setAttribute('aria-expanded', String(open));
-    sub.hidden = !open;
-  }
-
-  toggle.addEventListener('click', function () {
-    var open = !nav.classList.contains('open');
-    nav.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-  });
-
-  aboutBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    setSub(sub.hidden);
-  });
-
-  document.addEventListener('click', function (e) {
-    if (!sub.hidden && !sub.contains(e.target)) setSub(false);
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setSub(false);
-  });
-})();
-
-
-/* ---------- 2. Language switch (ES | EN) ---------- */
+/* ---------- 1. Language switch (ES | EN) ---------- */
 /* The Spanish text is in the HTML; the English text is listed here.
    The chosen language is shared with the home page. */
 (function () {
@@ -47,6 +14,7 @@
     about1: 'Our story',
     about2: 'Leadership',
     about3: 'What we believe',
+    about4: 'Ministries',
     education: 'Education',
     prayer: 'Prayer Requests',
     calendar: 'Calendar',
@@ -57,11 +25,21 @@
   };
   var TITLE_ES = document.title;
   var TITLE_EN = 'Calendar · Iglesia Un Encuentro Con Dios';
-  var nodes = document.querySelectorAll('[data-i18n],[data-i18n-aria]');
+  var SEL = '[data-i18n],[data-i18n-aria]';
+  var nodes = [];
 
-  nodes.forEach(function (el) {
-    if (el.hasAttribute('data-i18n')) el.dataset.es = el.textContent;
-    if (el.hasAttribute('data-i18n-aria')) el.dataset.esAria = el.getAttribute('aria-label');
+  // The shared nav is loaded after this script, so look for new nodes again when it arrives.
+  function scan() {
+    nodes = document.querySelectorAll(SEL);
+    nodes.forEach(function (el) {
+      if (el.hasAttribute('data-i18n') && el.dataset.es === undefined) el.dataset.es = el.textContent;
+      if (el.hasAttribute('data-i18n-aria') && el.dataset.esAria === undefined) el.dataset.esAria = el.getAttribute('aria-label');
+    });
+  }
+  scan();
+  document.addEventListener('nav:ready', function () {
+    scan();
+    if (document.documentElement.lang === 'en') apply('en');
   });
 
   function apply(lang) {

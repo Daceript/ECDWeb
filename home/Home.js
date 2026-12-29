@@ -34,14 +34,24 @@
       legend_today: 'Today',
       legend_event: 'Event'
     };
-    var nodes = document.querySelectorAll('[data-i18n],[data-i18n-aria],[data-i18n-alt]');
- 
-    nodes.forEach(function (el) {
-      if (el.hasAttribute('data-i18n')) el.dataset.es = el.textContent;
-      if (el.hasAttribute('data-i18n-aria')) el.dataset.esAria = el.getAttribute('aria-label');
-      if (el.hasAttribute('data-i18n-alt')) el.dataset.esAlt = el.getAttribute('alt');
+    var SEL = '[data-i18n],[data-i18n-aria],[data-i18n-alt]';
+    var nodes = [];
+
+    // The shared nav is loaded after this script, so look for new nodes again when it arrives.
+    function scan() {
+      nodes = document.querySelectorAll(SEL);
+      nodes.forEach(function (el) {
+        if (el.hasAttribute('data-i18n') && el.dataset.es === undefined) el.dataset.es = el.textContent;
+        if (el.hasAttribute('data-i18n-aria') && el.dataset.esAria === undefined) el.dataset.esAria = el.getAttribute('aria-label');
+        if (el.hasAttribute('data-i18n-alt') && el.dataset.esAlt === undefined) el.dataset.esAlt = el.getAttribute('alt');
+      });
+    }
+    scan();
+    document.addEventListener('nav:ready', function () {
+      scan();
+      if (document.documentElement.lang === 'en') apply('en');
     });
- 
+
     function apply(lang) {
       var en = lang === 'en';
       nodes.forEach(function (el) {
